@@ -78,7 +78,7 @@
       {
         "name": "Radio ESKA",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/247.m3u8",
+        "url": "https://services.txadam.net/openfm/247.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/a70af5db-9ec2-4e2c-b071-027abb550532.jpg"
       },
       {
@@ -225,79 +225,79 @@
       {
         "name": "Hip-Hop Klasyk",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/145.m3u8",
+        "url": "https://services.txadam.net/openfm/145.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/2a6fc821-a527-4b34-98bb-fb272d8afab8.jpg"
       },
       {
         "name": "Polski Rap",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/80.m3u8",
+        "url": "https://services.txadam.net/openfm/80.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/f299d672-f3cd-4f3e-9f9e-5a4be9429f8b.jpg"
       },
       {
         "name": "Top Wszech Czasów - Hip-Hop PL",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/146.m3u8",
+        "url": "https://services.txadam.net/openfm/146.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/bf2156e1-d1dc-44c7-b2cc-7ed8aa3c2e9c.jpg"
       },
       {
         "name": "Hip-Hop PL",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/143.m3u8",
+        "url": "https://services.txadam.net/openfm/143.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/2fcf2173-7422-43c4-a359-d5d8de2c7159.jpg"
       },
       {
         "name": "Hip-Hop Freszzz",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/144.m3u8",
+        "url": "https://services.txadam.net/openfm/144.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/209ccf00-0905-42a9-8a52-86c9f16e812a.jpg"
       },
       {
         "name": "To Jest Hip-Hop",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/25.m3u8",
+        "url": "https://services.txadam.net/openfm/25.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/cd8ef91b-c67d-4c77-9de6-aaebb48977ee.jpg"
       },
       {
         "name": "Hip-Hop Ulica",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/147.m3u8",
+        "url": "https://services.txadam.net/openfm/147.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/5a422b40-07ef-4281-a568-c345e72b71c2.jpg"
       },
       {
         "name": "Hip-Hop Motywacyjny",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/106.m3u8",
+        "url": "https://services.txadam.net/openfm/106.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/b660a127-5551-4e3c-8cec-e4ef1d329ca2.jpg"
       },
       {
         "name": "500 Hip-Hop Hits",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/148.m3u8",
+        "url": "https://services.txadam.net/openfm/148.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/4a7d332d-7df1-4710-ab4c-76b499700a0b.jpg"
       },
       {
         "name": "500 R'n'B Hits",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/141.m3u8",
+        "url": "https://services.txadam.net/openfm/141.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/f013a59c-3c07-41b2-b6c3-c2d180d790c7.jpg"
       },
       {
         "name": "Rap Classics",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/150.m3u8",
+        "url": "https://services.txadam.net/openfm/150.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/9562e761-eaf0-48a9-84eb-ff74eed51f3c.jpg"
       },
       {
         "name": "Trap PL",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/149.m3u8",
+        "url": "https://services.txadam.net/openfm/149.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/afb16d5d-d501-4615-969a-7f548a8e475d.jpg"
       },
       {
         "name": "Soul & R'n'B Cafe",
         "type": "radio",
-        "url": "http://161.97.186.78:8787/openfm/60.m3u8",
+        "url": "https://services.txadam.net/openfm/60.m3u8",
         "logo": "https://openfm-upload-api.wpcdn.pl/267e5704-d623-404d-ad86-b2dcb7fc9786.jpg"
       }
     ]
