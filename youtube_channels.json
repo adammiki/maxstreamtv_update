@@ -3053,6 +3053,7 @@
                      },
                      {
                          "name":  "Psi Patrol",
+                         "hls":  "https://resolver.txadam.net/yt247/psi-patrol/master.m3u8",
                          "playlist":  "https://www.youtube.com/playlist?list=PLFrVQiwsKdJlUcFoAfCeGD8g0NriGyo3G",
                          "videos":  [
                                         {
