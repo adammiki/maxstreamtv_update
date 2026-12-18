@@ -1,0 +1,21 @@
+{
+  "channel_name": "Wędkarstwo TV",
+  "sources": [
+    {
+      "name": "Marcin Kostera",
+      "url": "https://www.youtube.com/@MarcinKosteraTV"
+    },
+    {
+      "name": "Marcin Kurzepa",
+      "url": "https://www.youtube.com/@MarcinKurzepaTV"
+    },
+    {
+      "name": "Górek TV",
+      "url": "https://www.youtube.com/@GorekTV"
+    },
+    {
+      "name": "Wędkarska Pasja",
+      "url": "https://www.youtube.com/@W%C4%99dkarskaPasja"
+    }
+  ]
+}

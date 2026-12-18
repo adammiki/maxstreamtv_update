@@ -1,0 +1,48 @@
+name: Update Wędkarstwo TV
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-wedkarstwo-tv
+  cancel-in-progress: false
+
+jobs:
+  update-library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install metadata reader
+        run: python -m pip install --disable-pip-version-check --upgrade yt-dlp
+
+      - name: Test updater
+        run: python -m unittest discover -s tests -v
+
+      - name: Refresh Wędkarstwo TV metadata
+        run: python tools/update_wedkarstwo_tv.py
+
+      - name: Publish changed library
+        shell: bash
+        run: |
+          if git diff --quiet -- youtube_channels.json; then
+            echo "Library is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add youtube_channels.json
+          git commit -m "Update Wędkarstwo TV library"
+          git push
