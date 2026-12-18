@@ -372,6 +372,9 @@ def main() -> int:
         raise RuntimeError("YouTube metadata refresh failed; catalog unchanged: " + "; ".join(failures))
 
     channel = build_channel(channel_name, sources, collected, previous_channel)
+    hls = str(config.get("hls") or "").strip()
+    if hls:
+        channel["hls"] = hls
     if not channel["videos"]:
         raise RuntimeError("Refusing to replace Wędkarstwo TV with an empty library")
 

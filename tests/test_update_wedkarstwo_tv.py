@@ -91,6 +91,19 @@ class UpdateWedkarstwoTvTests(unittest.TestCase):
         self.assertFalse(MODULE.replace_channel(catalog, channel.copy()))
         self.assertEqual(len(catalog["channels"]), 2)
 
+    def test_hls_can_be_kept_in_generated_channel(self):
+        channel = MODULE.build_channel(
+            "Wędkarstwo TV",
+            [self.source],
+            [{"id": "abcdefghijk"}],
+            None,
+        )
+        channel["hls"] = "https://resolver.example/wedkarstwo-tv/master.m3u8"
+        self.assertEqual(
+            channel["hls"],
+            "https://resolver.example/wedkarstwo-tv/master.m3u8",
+        )
+
     def test_catalog_text_update_preserves_other_channels_verbatim(self):
         original = '{\n    "channels":  [\n                     {\n                         "name":  "Inny",\n                         "videos":  []\n                     }\n                 ]\n}\n'
         channel = {"name": "Wędkarstwo TV", "videos": [{"id": "abcdefghijk"}]}

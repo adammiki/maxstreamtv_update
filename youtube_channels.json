@@ -22853,7 +22853,8 @@
                            "duration": 1930,
                            "published_at": "2021-12-19"
                          }
-                       ]
+                       ],
+                       "hls": "https://resolver.txadam.net/yt247-live/wedkarstwo-tv/master.m3u8"
                      }
                  ]
 }

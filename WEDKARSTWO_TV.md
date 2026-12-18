@@ -1,9 +1,8 @@
 # Wędkarstwo TV
 
-Kanał korzysta z istniejącego mechanizmu `YouTube 24/7` aplikacji. GitHub
-przechowuje wyłącznie metadane. Aplikacja wybiera `id` filmu i bezpośrednio
-przed odtworzeniem wywołuje swój obecny `YoutubePlaylist247Resolver`. Pliki
-wideo i audio nie przechodzą przez ten projekt ani przez VPS.
+Kanał korzysta z istniejącego mechanizmu `YouTube 24/7` aplikacji oraz tej
+samej usługi HLS co pozostałe kanały 24/7. GitHub przechowuje bibliotekę
+metadanych i publiczny adres HLS kanału.
 
 ## Automatyczna aktualizacja
 
