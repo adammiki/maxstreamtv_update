@@ -116,6 +116,42 @@ class UpdateWedkarstwoTvTests(unittest.TestCase):
         self.assertNotIn("abcdefghijk", replaced)
         self.assertEqual(json.loads(replaced)["channels"][-1], changed)
 
+    def test_removes_legacy_combined_channel_without_touching_others(self):
+        original = json.dumps(
+            {
+                "channels": [
+                    {"name": "Inny", "videos": []},
+                    {"name": "Wędkarstwo TV", "videos": [{"id": "abcdefghijk"}]},
+                ]
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        updated = MODULE.remove_channel_text(original, "Wędkarstwo TV")
+        self.assertEqual(
+            [item["name"] for item in json.loads(updated)["channels"]],
+            ["Inny"],
+        )
+
+    def test_four_author_channels_can_replace_legacy_channel(self):
+        original = json.dumps(
+            {"channels": [{"name": "Wędkarstwo TV", "videos": []}]},
+            ensure_ascii=False,
+            indent=2,
+        )
+        updated = MODULE.remove_channel_text(original, "Wędkarstwo TV")
+        names = ["Marcin Kostera", "Marcin Kurzepa", "Górek TV", "Wędkarska Pasja"]
+        for name in names:
+            updated = MODULE.update_catalog_text(
+                updated,
+                {"name": name, "videos": [{"id": "abcdefghijk"}]},
+                False,
+            )
+        self.assertEqual(
+            [item["name"] for item in json.loads(updated)["channels"]],
+            names,
+        )
+
     @patch.object(MODULE.subprocess, "run")
     def test_missing_optional_shorts_tab_is_empty(self, run):
         run.return_value.returncode = 1

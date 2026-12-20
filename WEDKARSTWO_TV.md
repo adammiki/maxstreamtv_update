@@ -1,15 +1,18 @@
-# Wędkarstwo TV
+# Kanały wędkarskie
 
-Kanał korzysta z istniejącego mechanizmu `YouTube 24/7` aplikacji oraz tej
-samej usługi HLS co pozostałe kanały 24/7. GitHub przechowuje bibliotekę
-metadanych i publiczny adres HLS kanału.
+Cztery osobne kanały — `Marcin Kostera`, `Marcin Kurzepa`, `Górek TV` i
+`Wędkarska Pasja` — korzystają z istniejącego mechanizmu `YouTube 24/7`
+aplikacji oraz tej samej usługi HLS co pozostałe kanały 24/7. GitHub
+przechowuje oddzielną bibliotekę metadanych i publiczny adres HLS każdego
+kanału.
 
 ## Automatyczna aktualizacja
 
 Workflow `.github/workflows/update-wedkarstwo-tv.yml` uruchamia skrypt co 30
-minut. Skrypt czyta zakładki `videos` i `shorts` czterech kanałów, usuwa Shorts,
-transmisje trwające, zaplanowane premiery, niedostępne wpisy i duplikaty, po
-czym aktualizuje `youtube_channels.json`.
+minut. Skrypt czyta zakładki `videos` i `shorts`, usuwa Shorts, transmisje
+trwające, zaplanowane premiery, niedostępne wpisy i duplikaty, po czym
+aktualizuje cztery niezależne wpisy w `youtube_channels.json`. Dawny wspólny
+wpis `Wędkarstwo TV` jest podczas migracji usuwany.
 
 Każdy wpis przechowuje: `id`, `url`, `title`, `author`, `duration` (sekundy) i
 — gdy YouTube udostępnia ją w widoku listy — `published_at`.
@@ -26,14 +29,12 @@ python tools/update_wedkarstwo_tv.py
 mieć włączone uprawnienie GitHub Actions `Read and write permissions`, aby
 workflow mógł zapisać zaktualizowany JSON.
 
-## Ograniczenia istniejącej aplikacji
+## Losowe odtwarzanie
 
-Pierwszy film jest wybierany z losowego indeksu, a kolejne są odtwarzane po
-kolei. Generator utrzymuje bieżącą losową kolejność i dopisuje nowe filmy w
-losowej kolejności na końcu, aby aktualizacja co 30 minut nie powodowała
-powtórek w rozpoczętym cyklu. Po dojściu do końca obecna aplikacja zaczyna tę
-samą kolejność od początku; utworzenie nowego losowania dokładnie na granicy
-cyklu wymagałoby przechowywania stanu klienta, czyli aktualizacji aplikacji.
+Serwer utrzymuje dla każdego z czterech kanałów osobną losową kolejkę. Film nie
+powtarza się, dopóki wszystkie pozycje danego autora nie zostaną wykorzystane.
+Po zakończeniu cyklu powstaje nowa losowa kolejność. Nowo wykryte filmy są
+dodawane do bieżącej puli bez przerywania odtwarzania.
 
 Obecny format klienta odczytuje z filmu tylko pole `id`. Metadane tytułu i
 autora są zachowane w JSON, ale klient nie ma widoku nakładki, dlatego overlay

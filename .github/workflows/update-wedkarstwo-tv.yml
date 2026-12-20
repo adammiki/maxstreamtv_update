@@ -1,4 +1,4 @@
-name: Update Wędkarstwo TV
+name: Update fishing author channels
 
 on:
   schedule:
@@ -31,7 +31,7 @@ jobs:
       - name: Test updater
         run: python -m unittest discover -s tests -v
 
-      - name: Refresh Wędkarstwo TV metadata
+      - name: Refresh fishing author metadata
         run: python tools/update_wedkarstwo_tv.py
 
       - name: Publish changed library
@@ -44,5 +44,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add youtube_channels.json
-          git commit -m "Update Wędkarstwo TV library"
+          git commit -m "Update fishing author libraries"
           git push

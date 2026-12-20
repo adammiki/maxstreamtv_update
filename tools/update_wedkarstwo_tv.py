@@ -320,6 +320,35 @@ def update_catalog_text(
     )
 
 
+def remove_channel_text(original: str, channel_name: str) -> str:
+    """Remove one channel block while preserving the rest of the catalog."""
+    marker = re.search(
+        rf'"name"\s*:\s*"{re.escape(channel_name)}"',
+        original,
+    )
+    if not marker:
+        return original
+    start, end = find_json_object(original, marker.start())
+    line_start = original.rfind("\n", 0, start) + 1
+    after = end
+    while after < len(original) and original[after] in " \t\r\n":
+        after += 1
+    if after < len(original) and original[after] == ",":
+        after += 1
+        if after < len(original) and original[after] == "\r":
+            after += 1
+        if after < len(original) and original[after] == "\n":
+            after += 1
+        return original[:line_start] + original[after:]
+
+    prefix = original[:line_start].rstrip()
+    if prefix.endswith("["):
+        return prefix + original[end:]
+    if not prefix.endswith(","):
+        raise ValueError("Could not remove the last channel cleanly")
+    return prefix[:-1] + original[end:]
+
+
 def parse_args() -> argparse.Namespace:
     repository = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser()
@@ -342,56 +371,64 @@ def main() -> int:
     with args.catalog.open("r", encoding="utf-8", newline="") as handle:
         original_catalog_text = handle.read()
     catalog = load_json(args.catalog)
-    channel_name = str(config["channel_name"])
-    sources = config.get("sources") or []
-    if not sources:
-        raise ValueError("At least one YouTube source is required")
+    channel_configs = config.get("channels") or []
+    if not channel_configs:
+        raise ValueError("At least one YouTube channel is required")
+    names = [str(item.get("name") or "") for item in channel_configs]
+    if any(not name for name in names) or len(names) != len(set(names)):
+        raise ValueError("Channel names must be present and unique")
 
-    previous_channel = next(
-        (
-            item
-            for item in catalog.get("channels", [])
-            if isinstance(item, dict) and item.get("name") == channel_name
-        ),
-        None,
-    )
-
-    collected: list[dict[str, Any]] = []
+    existing = {
+        str(item.get("name")): item
+        for item in catalog.get("channels", [])
+        if isinstance(item, dict) and item.get("name")
+    }
+    legacy_name = str(config.get("legacy_channel_name") or "")
+    legacy_channel = existing.get(legacy_name)
+    generated: list[dict[str, Any]] = []
     failures: list[str] = []
-    for source in sources:
+    for channel_config in channel_configs:
+        channel_name = str(channel_config["name"])
+        source = {"name": channel_name, "url": str(channel_config["url"])}
         try:
             source_videos = collect_source(source, args.yt_dlp)
             if not source_videos:
                 raise RuntimeError("no eligible videos returned")
-            collected.extend(source_videos)
             print(f"{source['name']}: {len(source_videos)} eligible videos", file=sys.stderr)
+            channel = build_channel(
+                channel_name,
+                [source],
+                source_videos,
+                existing.get(channel_name) or legacy_channel,
+            )
+            hls = str(channel_config.get("hls") or "").strip()
+            if hls:
+                channel["hls"] = hls
+            generated.append(channel)
         except Exception as error:  # Keep a healthy previous library on partial outage.
             failures.append(f"{source.get('name', source.get('url'))}: {error}")
 
     if failures:
         raise RuntimeError("YouTube metadata refresh failed; catalog unchanged: " + "; ".join(failures))
 
-    channel = build_channel(channel_name, sources, collected, previous_channel)
-    hls = str(config.get("hls") or "").strip()
-    if hls:
-        channel["hls"] = hls
-    if not channel["videos"]:
-        raise RuntimeError("Refusing to replace Wędkarstwo TV with an empty library")
+    updated_text = original_catalog_text
+    if legacy_name:
+        updated_text = remove_channel_text(updated_text, legacy_name)
+    for channel in generated:
+        already_exists = channel["name"] in existing and channel["name"] != legacy_name
+        updated_text = update_catalog_text(updated_text, channel, already_exists)
+        print(
+            f"{channel['name']}: {len(channel['videos'])} unique eligible videos",
+            file=sys.stderr,
+        )
 
-    changed = replace_channel(catalog, channel)
-    print(f"{channel_name}: {len(channel['videos'])} unique eligible videos", file=sys.stderr)
-    if not changed:
+    if updated_text == original_catalog_text:
         print("Catalog already up to date", file=sys.stderr)
         return 0
     if args.dry_run:
         print("Dry run: catalog would change", file=sys.stderr)
         return 0
 
-    updated_text = update_catalog_text(
-        original_catalog_text,
-        channel,
-        previous_channel is not None,
-    )
     temporary = args.catalog.with_suffix(args.catalog.suffix + ".tmp")
     with temporary.open("w", encoding="utf-8", newline="") as handle:
         handle.write(updated_text)

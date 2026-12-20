@@ -1,22 +1,29 @@
 {
-  "channel_name": "Wędkarstwo TV",
-  "hls": "https://resolver.txadam.net/yt247-live/wedkarstwo-tv/master.m3u8",
-  "sources": [
+  "legacy_channel_name": "Wędkarstwo TV",
+  "channels": [
     {
       "name": "Marcin Kostera",
-      "url": "https://www.youtube.com/@MarcinKosteraTV"
+      "slug": "marcin-kostera",
+      "url": "https://www.youtube.com/@MarcinKosteraTV",
+      "hls": "https://resolver.txadam.net/yt247-live/marcin-kostera/master.m3u8"
     },
     {
       "name": "Marcin Kurzepa",
-      "url": "https://www.youtube.com/@MarcinKurzepaTV"
+      "slug": "marcin-kurzepa",
+      "url": "https://www.youtube.com/@MarcinKurzepaTV",
+      "hls": "https://resolver.txadam.net/yt247-live/marcin-kurzepa/master.m3u8"
     },
     {
       "name": "Górek TV",
-      "url": "https://www.youtube.com/@GorekTV"
+      "slug": "gorek-tv",
+      "url": "https://www.youtube.com/@GorekTV",
+      "hls": "https://resolver.txadam.net/yt247-live/gorek-tv/master.m3u8"
     },
     {
       "name": "Wędkarska Pasja",
-      "url": "https://www.youtube.com/@W%C4%99dkarskaPasja"
+      "slug": "wedkarska-pasja",
+      "url": "https://www.youtube.com/@W%C4%99dkarskaPasja",
+      "hls": "https://resolver.txadam.net/yt247-live/wedkarska-pasja/master.m3u8"
     }
   ]
 }
